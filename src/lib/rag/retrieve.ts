@@ -64,6 +64,11 @@ export function score(a: readonly number[], b: readonly number[]): number {
  */
 export const MIN_SCORE = 0.3;
 
+// How many chunks reach the prompt, and how much of one document may dominate.
+// Shared by the chat route and the eval so the eval scores what visitors get.
+export const RETRIEVE_K = 6;
+export const MAX_CHUNKS_PER_DOC = 2;
+
 /** Ranks chunks against an already-embedded query. Pure — tests drive it directly. */
 export function topK(
   queryVector: readonly number[],

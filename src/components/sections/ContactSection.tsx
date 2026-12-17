@@ -2,20 +2,16 @@ import { MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
 import Link from "next/link";
 import { defineQuery } from "next-sanity";
 import { Section, SectionHeader } from "@/components/sections/Section";
-import { urlFor } from "@/sanity/lib/image";
 import { sanityFetch } from "@/sanity/lib/live";
 import { BookACallButton } from "../BookACallButton";
-import WorldMapWrapper from "../world-map-wrapper";
-import { ContactForm } from "./ContactForm";
+import { ContactFormLoader } from "./ContactFormLoader";
 
 const PROFILE_QUERY = defineQuery(`*[_id == "singleton-profile"][0]{
   email,
   phone,
   location,
   socialLinks,
-  calLink,
-  profileImage,
-  profileImages
+  calLink
 }`);
 
 export async function ContactSection() {
@@ -25,19 +21,12 @@ export async function ContactSection() {
     return null;
   }
 
-  const avatarSource = profile.profileImages?.[0] || profile.profileImage;
-  const avatarUrl = avatarSource
-    ? urlFor(avatarSource).width(128).height(128).fit("crop").url()
-    : undefined;
-
   return (
     <Section id="contact">
-      <WorldMapWrapper avatarUrl={avatarUrl} />
-
       <SectionHeader
         eyebrow="Contact"
         title="Get in touch"
-        description="Wherever you are in the world, let's work together on your next project."
+        description="Based in Islamabad (UTC+5), open to remote roles. Email is fastest."
       />
 
       <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-16">
@@ -144,7 +133,7 @@ export async function ContactSection() {
         </div>
 
         {/* Contact Form */}
-        <ContactForm />
+        <ContactFormLoader />
       </div>
     </Section>
   );

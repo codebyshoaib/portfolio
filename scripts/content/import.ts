@@ -5,12 +5,14 @@
  * content/<type>s/*.md, converts them to Sanity documents, and upserts them
  * via createOrReplace.
  *
- * Two document types share this script because they share a body format and a
- * publish workflow — only the frontmatter contract differs.
+ * Three document types share this script because they share a body format and a
+ * publish workflow — only the frontmatter contract differs. A `project` file is
+ * a case study: it lands as a featured project with a body, at /work/<slug>.
  *
  * Run:
  *   pnpm decisions:import                       # every .md in content/decisions
  *   pnpm notes:import                           # every .md in content/notes
+ *   pnpm work:import                            # every .md in content/work
  *   tsx --env-file=.env.local scripts/content/import.ts --type=note path/to/file.md
  *                                               # a single file (then `pnpm rag:index`)
  *   tsx --env-file=.env.local scripts/content/import.ts --type=note --dry-run
@@ -36,12 +38,13 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
 
-const DOC_TYPES = ["decision", "note"] as const;
+const DOC_TYPES = ["decision", "note", "project"] as const;
 type DocType = (typeof DOC_TYPES)[number];
 
 const CONTENT_DIR: Record<DocType, string> = {
   decision: path.join(REPO_ROOT, "content", "decisions"),
   note: path.join(REPO_ROOT, "content", "notes"),
+  project: path.join(REPO_ROOT, "content", "work"),
 };
 
 const ALLOWED_STATUS = [
@@ -88,6 +91,31 @@ interface DecisionFrontmatter extends BaseFrontmatter {
  */
 type NoteFrontmatter = BaseFrontmatter;
 
+/** A case study. `summary` becomes the card tagline; there is no date field. */
+interface ProjectFrontmatter extends Omit<BaseFrontmatter, "date"> {
+  readonly metrics?: string;
+  readonly category?: string;
+  readonly githubUrl?: string;
+  readonly liveUrl?: string;
+  readonly order?: number;
+}
+
+const PROJECT_CATEGORIES = [
+  "web-app",
+  "mobile-app",
+  "ai-ml",
+  "api-backend",
+  "devops",
+  "open-source",
+  "cli-tool",
+  "desktop-app",
+  "browser-extension",
+  "game",
+  "other",
+] as const;
+
+type Frontmatter = DecisionFrontmatter | NoteFrontmatter | ProjectFrontmatter;
+
 const DECISION_ONLY_KEYS = [
   "status",
   "impact",
@@ -109,7 +137,7 @@ export function parseFrontmatter(
   file: string,
   docType: DocType,
   raw: matter.GrayMatterFile<string>,
-): DecisionFrontmatter | NoteFrontmatter {
+): Frontmatter {
   const fm = raw.data as Record<string, unknown>;
   assert(
     typeof fm.title === "string" && fm.title.length,
@@ -119,11 +147,32 @@ export function parseFrontmatter(
     typeof fm.slug === "string" && fm.slug.length,
     `${file}: missing slug`,
   );
-  assert(typeof fm.date === "string", `${file}: missing date`);
   assert(
     typeof fm.summary === "string" && fm.summary.length,
     `${file}: missing summary`,
   );
+
+  if (docType === "project") {
+    // The schema caps tagline at 150 and metrics at 60; fail here, not in Studio.
+    assert(
+      (fm.summary as string).length <= 150,
+      `${file}: summary is the card tagline, max 150 chars`,
+    );
+    assert(
+      fm.metrics === undefined ||
+        (typeof fm.metrics === "string" && fm.metrics.length <= 60),
+      `${file}: metrics must be a string of at most 60 chars`,
+    );
+    assert(
+      PROJECT_CATEGORIES.includes(
+        (fm.category ?? "other") as (typeof PROJECT_CATEGORIES)[number],
+      ),
+      `${file}: invalid category '${String(fm.category)}'`,
+    );
+    return fm as unknown as ProjectFrontmatter;
+  }
+
+  assert(typeof fm.date === "string", `${file}: missing date`);
 
   if (docType === "note") {
     const strays = DECISION_ONLY_KEYS.filter((k) => fm[k] !== undefined);
@@ -197,8 +246,26 @@ function buildNoteDoc(fm: NoteFrontmatter, body: string) {
   };
 }
 
+function buildProjectDoc(fm: ProjectFrontmatter, body: string) {
+  return {
+    _id: `project-${fm.slug}`,
+    _type: "project" as const,
+    title: fm.title,
+    slug: { _type: "slug" as const, current: fm.slug },
+    tagline: fm.summary,
+    ...(fm.metrics ? { metrics: fm.metrics } : {}),
+    category: fm.category ?? "other",
+    ...(fm.githubUrl ? { githubUrl: fm.githubUrl } : {}),
+    ...(fm.liveUrl ? { liveUrl: fm.liveUrl } : {}),
+    order: fm.order ?? 0,
+    // Unpublishing a case study demotes it to "other work" rather than hiding it.
+    featured: fm.published !== false,
+    body: markdownToPortableText(body),
+  };
+}
+
 /**
- * The two builders return different field sets, and a bare union of them makes
+ * The builders return different field sets, and a bare union of them makes
  * `createOrReplace` infer from the first member only. The shared shape is what
  * the Sanity client actually needs.
  */
@@ -211,9 +278,11 @@ interface ImportedDoc {
 
 export function buildDoc(
   docType: DocType,
-  fm: DecisionFrontmatter | NoteFrontmatter,
+  fm: Frontmatter,
   body: string,
 ): ImportedDoc {
+  if (docType === "project")
+    return buildProjectDoc(fm as ProjectFrontmatter, body);
   return docType === "note"
     ? buildNoteDoc(fm as NoteFrontmatter, body)
     : buildDecisionDoc(fm as DecisionFrontmatter, body);

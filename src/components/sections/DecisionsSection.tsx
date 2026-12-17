@@ -25,18 +25,30 @@ const DECISIONS_HOME_QUERY = defineQuery(`
   }
 `);
 
-export async function DecisionsSection() {
-  const { data } = await sanityFetch({ query: DECISIONS_HOME_QUERY });
-  const decisions = (data ?? []) as DecisionCard[];
+const NOTES_HOME_QUERY = defineQuery(`
+  *[_type == "note" && published == true] | order(date desc)[0...3]{
+    "slug": slug.current,
+    title,
+    date
+  }
+`);
 
-  if (decisions.length === 0) {
+export async function DecisionsSection() {
+  const [{ data }, { data: notesData }] = await Promise.all([
+    sanityFetch({ query: DECISIONS_HOME_QUERY }),
+    sanityFetch({ query: NOTES_HOME_QUERY }),
+  ]);
+  const decisions = (data ?? []) as DecisionCard[];
+  const notes = notesData ?? [];
+
+  if (decisions.length === 0 && notes.length === 0) {
     return null;
   }
 
   return (
     <Section id="decisions">
       <SectionHeader
-        eyebrow="Decisions"
+        eyebrow="Writing"
         title="What I chose, and the bill it ran up"
         description="A public log of engineering decisions made under real constraints — the call, the alternatives I rejected, and the trade-off I accepted."
         action={
@@ -44,7 +56,7 @@ export async function DecisionsSection() {
             href="/decisions"
             className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand hover:opacity-80 whitespace-nowrap"
           >
-            View all →
+            All decisions →
           </Link>
         }
       />
@@ -90,6 +102,39 @@ export async function DecisionsSection() {
           );
         })}
       </div>
+
+      {notes.length > 0 && (
+        <div className="mt-10">
+          <div className="mb-3 flex items-baseline justify-between gap-4">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+              Notes
+            </h3>
+            <Link
+              href="/notes"
+              className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand hover:opacity-80"
+            >
+              All notes →
+            </Link>
+          </div>
+          <ul className="divide-y divide-border border-y border-border">
+            {notes.map((n) => (
+              <li key={n.slug}>
+                <Link
+                  href={`/notes/${n.slug}`}
+                  className="group flex items-baseline justify-between gap-6 py-3"
+                >
+                  <span className="font-serif text-lg group-hover:text-brand transition-colors">
+                    {n.title}
+                  </span>
+                  <span className="shrink-0 font-mono text-[12px] text-muted-foreground">
+                    {n.date}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </Section>
   );
 }

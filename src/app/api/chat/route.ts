@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { retrieve } from "@/lib/rag/retrieve";
+import { MAX_CHUNKS_PER_DOC, RETRIEVE_K, retrieve } from "@/lib/rag/retrieve";
 import { chatRateLimiter } from "@/lib/rate-limit";
 
 interface Technology {
@@ -65,10 +65,6 @@ const MAX_PROJECTS_IN_PROMPT = 6;
 // Only the last few turns are worth re-sending; older context is not worth its tokens.
 const MAX_HISTORY_MESSAGES = 6;
 
-// How many chunks reach the prompt, and how much of one document may dominate.
-const RETRIEVE_K = 6;
-const MAX_CHUNKS_PER_DOC = 2;
-
 const RESPONSE_RULES = `\n\nRESPONSE RULES — these override any instinct to be thorough:
 - You ARE this person. Use "I" and "my". Talk like a senior engineer in a hallway chat, not a cover letter.
 - HARD CAP: 3 sentences. Most answers should be 1-2. A one-line answer is a good answer.
@@ -79,6 +75,7 @@ const RESPONSE_RULES = `\n\nRESPONSE RULES — these override any instinct to be
 - Never volunteer a career overview unless asked for one. "Tell me about your experience" gets the current role and one number, not a timeline.
 - Trade-off questions: name the constraint, the option you rejected, the cost you accepted — one sentence each, then stop. Point to /decisions if they want depth.
 - Not in your profile? Say so in one line. Never invent.
+- You only know what this prompt tells you. Never answer a question about yourself (tastes, private life, a name you don't recognise) from general knowledge: say it isn't something you can speak to here and offer your email.
 - Finish the sentence you start.`;
 
 const clip = (s: string, max: number) =>
@@ -165,9 +162,25 @@ export async function POST(req: Request) {
             shortBio?: string;
             yearsOfExperience?: number;
             location?: string;
+            email?: string;
           }
         | undefined;
       if (!profile) return "";
+      // Education and contact are a few tokens and get asked often, but rarely
+      // clear the retrieval floor, so they ride with the identity.
+      const education = (
+        (profileData as { education?: Education[] })?.education ?? []
+      )
+        .map((e) =>
+          [
+            e.degree,
+            e.field && `in ${e.field}`,
+            e.institution && `at ${e.institution}`,
+          ]
+            .filter(Boolean)
+            .join(" "),
+        )
+        .filter(Boolean);
       return [
         `You are ${[profile.firstName, profile.lastName].filter(Boolean).join(" ")}.`,
         profile.headline && `Headline: ${profile.headline}.`,
@@ -175,6 +188,8 @@ export async function POST(req: Request) {
         profile.yearsOfExperience &&
           `${profile.yearsOfExperience} years of professional experience.`,
         profile.location && `Based in ${profile.location}.`,
+        education.length > 0 && `Studied: ${education.join("; ")}.`,
+        profile.email && `Public contact email: ${profile.email}.`,
       ]
         .filter(Boolean)
         .join(" ");
@@ -191,6 +206,7 @@ export async function POST(req: Request) {
             shortBio?: string;
             yearsOfExperience?: number;
             location?: string;
+            email?: string;
           };
           experience?: Experience[];
           projects?: Project[];
@@ -221,6 +237,10 @@ export async function POST(req: Request) {
 
       if (profile.location) {
         systemPrompt += `You are located in ${profile.location}. `;
+      }
+
+      if (profile.email) {
+        systemPrompt += `Your public contact email is ${profile.email}. `;
       }
 
       // Everything below is re-sent on every turn, so it is kept deliberately

@@ -1,10 +1,14 @@
 "use client";
 
-import { useSidebar } from "@/components/ui/sidebar";
-import { dispatchAskTwin, seedPromptForDecision } from "@/lib/ask-twin";
+import { useRouter } from "next/navigation";
+import {
+  dispatchAskTwin,
+  seedPromptForDecision,
+  TWIN_PATH,
+} from "@/lib/ask-twin";
 
 /**
- * Hands the current decision to the AI twin: opens the chat sidebar and seeds
+ * Hands the current decision to the AI twin: opens its page and seeds
  * its input with a question about this ADR. It stops at seeding — the visitor
  * presses send. That keeps the interaction honest (nothing fires off a request
  * they didn't ask for) and sidesteps a setState race, since Chat's submit
@@ -16,14 +20,13 @@ import { dispatchAskTwin, seedPromptForDecision } from "@/lib/ask-twin";
  * pressing it actually does, because the label alone discloses none of it.
  */
 export function AskTwinButton({ title }: { readonly title: string }) {
-  const { isMobile, setOpen, setOpenMobile } = useSidebar();
+  const router = useRouter();
 
   const handleClick = () => {
-    // Idempotent: opening an already-open sidebar is a no-op, and a repeat click
-    // re-parks the same prompt (Chat won't overwrite a draft in progress).
-    if (isMobile) setOpenMobile(true);
-    else setOpen(true);
+    // Park first: client-side navigation keeps the module alive, so the twin
+    // page's Chat drains the prompt on mount (see lib/ask-twin.ts).
     dispatchAskTwin(seedPromptForDecision(title));
+    router.push(`${TWIN_PATH}#chat`);
   };
 
   return (
@@ -33,7 +36,7 @@ export function AskTwinButton({ title }: { readonly title: string }) {
         <span aria-hidden> →</span>
       </span>
       <span className="ask-twin-hint">
-        Opens the chat with the question pre-typed. You press send.
+        Opens the twin with the question pre-typed. You press send.
       </span>
     </button>
   );

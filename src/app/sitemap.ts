@@ -16,6 +16,11 @@ const SITEMAP_QUERY = defineQuery(`
       "slug": slug.current,
       date,
       _updatedAt
+    },
+    "work": *[_type == "project" && featured == true] | order(_updatedAt desc) {
+      "slug": slug.current,
+      "date": null,
+      _updatedAt
     }
   }
 `);
@@ -29,6 +34,7 @@ interface SitemapDoc {
 interface SitemapData {
   readonly decisions: readonly SitemapDoc[] | null;
   readonly notes: readonly SitemapDoc[] | null;
+  readonly work: readonly SitemapDoc[] | null;
 }
 
 function toEntries(
@@ -51,6 +57,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const decisions = toEntries(data.decisions ?? [], "/decisions");
   const notes = toEntries(data.notes ?? [], "/notes");
+  const work = toEntries(data.work ?? [], "/work");
 
   // An index is a list, so it changes exactly when its newest entry does. Each
   // index takes its own newest rather than a site-wide one — publishing a note
@@ -78,6 +85,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: `${SITE_URL}/work`,
+      lastModified: work[0]?.lastModified ?? newest,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    ...work,
     ...decisions,
     ...notes,
   ];

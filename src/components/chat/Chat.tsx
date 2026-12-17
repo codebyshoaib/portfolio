@@ -3,7 +3,6 @@
 import { Loader2, Send, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ASK_TWIN_EVENT, takePendingPrompt } from "@/lib/ask-twin";
-import { useSidebar } from "../ui/sidebar";
 import { MarkdownRenderer } from "./MarkdownRenderer";
 
 interface Message {
@@ -118,9 +117,14 @@ export interface ChatData {
   decisions?: Decision[] | null;
 }
 
-export function Chat({ profile: chatData }: { profile: ChatData | null }) {
+export function Chat({
+  profile: chatData,
+  onClose,
+}: {
+  profile: ChatData | null;
+  onClose?: () => void;
+}) {
   const profile = chatData?.profile;
-  const { toggleSidebar } = useSidebar();
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "greeting",
@@ -541,14 +545,16 @@ export function Chat({ profile: chatData }: { profile: ChatData | null }) {
             Chat with Shoaib
           </h2>
         </div>
-        <button
-          type="button"
-          onClick={toggleSidebar}
-          className="p-2 hover:bg-muted rounded-lg transition-colors"
-          aria-label="Close chat"
-        >
-          <X className="w-5 h-5" />
-        </button>
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-2 hover:bg-muted rounded-lg transition-colors"
+            aria-label="Close chat"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        )}
       </div>
 
       {/* Messages Area */}

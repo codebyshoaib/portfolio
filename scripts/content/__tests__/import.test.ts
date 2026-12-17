@@ -82,3 +82,61 @@ describe("note import", () => {
     expect(doc.optionsConsidered).toHaveLength(1);
   });
 });
+
+const CASE_STUDY_MD = `---
+title: "Crash hunt"
+slug: "crash-hunt"
+summary: "1,900 out-of-memory crashes traced to one bridge call."
+metrics: "1,900 crashes in 7 days"
+category: "mobile-app"
+order: 2
+---
+
+## The problem
+
+Body.
+`;
+
+describe("case study import", () => {
+  it("lands as a featured project with the summary as its tagline", () => {
+    const parsed = matter(CASE_STUDY_MD);
+    const doc = buildDoc(
+      "project",
+      parseFrontmatter("crash.md", "project", parsed),
+      parsed.content,
+    );
+
+    expect(doc._id).toBe("project-crash-hunt");
+    expect(doc._type).toBe("project");
+    expect(doc.featured).toBe(true);
+    expect(doc.tagline).toBe(
+      "1,900 out-of-memory crashes traced to one bridge call.",
+    );
+    expect(doc.metrics).toBe("1,900 crashes in 7 days");
+    expect(doc.order).toBe(2);
+    expect(doc.body.length).toBeGreaterThan(0);
+  });
+
+  it("needs no date, unlike notes and decisions", () => {
+    const parsed = matter(CASE_STUDY_MD);
+    expect(() => parseFrontmatter("crash.md", "project", parsed)).not.toThrow();
+  });
+
+  it("rejects a tagline the schema would refuse", () => {
+    const parsed = matter(
+      CASE_STUDY_MD.replace(/summary: ".*"/, `summary: "${"x".repeat(151)}"`),
+    );
+    expect(() => parseFrontmatter("long.md", "project", parsed)).toThrow(
+      /max 150 chars/,
+    );
+  });
+
+  it("rejects an unknown category", () => {
+    const parsed = matter(
+      CASE_STUDY_MD.replace('category: "mobile-app"', 'category: "blog"'),
+    );
+    expect(() => parseFrontmatter("cat.md", "project", parsed)).toThrow(
+      /invalid category/,
+    );
+  });
+});

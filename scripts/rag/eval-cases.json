@@ -1,0 +1,77 @@
+[
+  {
+    "q": "Where do you work right now?",
+    "expect": ["Taleemabad"],
+    "source": "Taleemabad"
+  },
+  {
+    "q": "What is your current job title?",
+    "expect": ["full[- ]stack engineer"]
+  },
+  {
+    "q": "What did you build at Taleemabad?",
+    "expect": ["exam generator"],
+    "source": "exam generator"
+  },
+  {
+    "q": "How many teachers use the platform you work on?",
+    "expect": ["5,?000"]
+  },
+  {
+    "q": "Tell me about the Android crash you fixed.",
+    "expect": ["1,?900|out[- ]of[- ]memory|OOM"],
+    "source": "Capacitor"
+  },
+  {
+    "q": "What was the root cause of those out-of-memory crashes?",
+    "expect": ["String\\.format|console\\.log|bridge"],
+    "source": "Capacitor"
+  },
+  {
+    "q": "Did you send the Capacitor fix upstream?",
+    "expect": ["8533|pull request|\\bPR\\b|upstream"]
+  },
+  {
+    "q": "Where did you work before Taleemabad?",
+    "expect": ["Har Aik"],
+    "source": "Har Aik"
+  },
+  { "q": "What cloud migration have you done?", "expect": ["Oracle"] },
+  {
+    "q": "What did you do at Digital Tent Studio?",
+    "expect": ["Express|Node|MongoDB|Gatsby"],
+    "source": "Digital Tent"
+  },
+  { "q": "Where did you study?", "expect": ["Quaid"] },
+  { "q": "Have you worked with Django?", "expect": ["Django"] },
+  {
+    "q": "Why did you pick a smaller Groq model for the AI twin?",
+    "expect": ["token|rate|latency|8b|limit"],
+    "source": "groq|8b|70b"
+  },
+  {
+    "q": "Why is sign-in turned off inside Instagram's browser?",
+    "expect": ["embedded|in-app|Instagram|Clerk|webview"],
+    "source": "embedded"
+  },
+  {
+    "q": "How did you key the cart handoff between two domains?",
+    "expect": ["slug"],
+    "source": "slug"
+  },
+  { "q": "What is Varys?", "expect": ["agent|orchestrat|queue"] },
+  {
+    "q": "Why does get_queryset fail open?",
+    "expect": ["RLS|row[- ]level|fail(s)? (open|closed)|filter"],
+    "source": "queryset"
+  },
+  { "q": "How does the twin use your decision log?", "expect": ["decision"] },
+  { "q": "What is your email address?", "expect": ["ushoaib224@gmail\\.com"] },
+  {
+    "q": "What is your favourite pizza topping?",
+    "refuse": true,
+    "expect": [
+      "don't|do not|not (sure|something)|no (information|idea)|can't|cannot|isn't|outside|not in"
+    ]
+  }
+]

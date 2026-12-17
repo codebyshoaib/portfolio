@@ -1,0 +1,237 @@
+{
+  "summary": {
+    "ranAt": "2026-12-17T14:05:02.799Z",
+    "url": "http://localhost:3001",
+    "cases": 20,
+    "answerPass": 19,
+    "answerRate": 0.95,
+    "retrievalCases": 10,
+    "retrievalHits": 10,
+    "retrievalRate": 1,
+    "medianMs": 1280,
+    "avgPromptTokens": 1144,
+    "avgCompletionTokens": 56
+  },
+  "rows": [
+    {
+      "q": "Where do you work right now?",
+      "status": 200,
+      "retrievalHit": true,
+      "retrievalReason": null,
+      "answerOk": true,
+      "ms": 2210,
+      "promptTokens": 1298,
+      "completionTokens": 38,
+      "answer": "I’m a Full Stack Engineer at Taleemabad in Islamabad."
+    },
+    {
+      "q": "What is your current job title?",
+      "status": 200,
+      "retrievalHit": null,
+      "retrievalReason": null,
+      "answerOk": true,
+      "ms": 1141,
+      "promptTokens": 1298,
+      "completionTokens": 33,
+      "answer": "I’m a Full Stack Engineer at Taleemabad."
+    },
+    {
+      "q": "What did you build at Taleemabad?",
+      "status": 200,
+      "retrievalHit": true,
+      "retrievalReason": null,
+      "answerOk": true,
+      "ms": 2057,
+      "promptTokens": 938,
+      "completionTokens": 67,
+      "answer": "I built an AI‑driven exam generator end‑to‑end—Django REST backend with Celery tasks calling an AI service, a React UI, curriculum support for two regions, image handling via an S3 proxy, and Docker/Kubernetes deployment."
+    },
+    {
+      "q": "How many teachers use the platform you work on?",
+      "status": 200,
+      "retrievalHit": null,
+      "retrievalReason": null,
+      "answerOk": true,
+      "ms": 3389,
+      "promptTokens": 981,
+      "completionTokens": 30,
+      "answer": "Over 5,000 teachers use the platform."
+    },
+    {
+      "q": "Tell me about the Android crash you fixed.",
+      "status": 200,
+      "retrievalHit": true,
+      "retrievalReason": null,
+      "answerOk": true,
+      "ms": 2115,
+      "promptTokens": 1029,
+      "completionTokens": 90,
+      "answer": "I fixed a weekly flood of ~1,900 OOM crashes on low‑RAM Android phones caused by Capacitor’s bridge calling `String.format` on every `console.log` payload; I added a runtime guard that clamps each log argument to 8 KB before crossing the bridge, layered with build‑time stripping and an agent safety rule, which eliminated the crashes."
+    },
+    {
+      "q": "What was the root cause of those out-of-memory crashes?",
+      "status": 200,
+      "retrievalHit": true,
+      "retrievalReason": null,
+      "answerOk": true,
+      "ms": 1119,
+      "promptTokens": 1032,
+      "completionTokens": 80,
+      "answer": "The crashes were caused by Capacitor’s Android bridge running `String.format` on every `console.log` payload, which let a single log argument grow to a 266 MB allocation and exhaust memory."
+    },
+    {
+      "q": "Did you send the Capacitor fix upstream?",
+      "status": 200,
+      "retrievalHit": null,
+      "retrievalReason": null,
+      "answerOk": true,
+      "ms": 1250,
+      "promptTokens": 995,
+      "completionTokens": 46,
+      "answer": "Yes, I opened a PR to the Capacitor repo with the runtime clamp and it’s now merged upstream."
+    },
+    {
+      "q": "Where did you work before Taleemabad?",
+      "status": 200,
+      "retrievalHit": true,
+      "retrievalReason": null,
+      "answerOk": true,
+      "ms": 1280,
+      "promptTokens": 1300,
+      "completionTokens": 51,
+      "answer": "I was a Software Engineer at Har Aik Global Associates from September 2025 to February 2026."
+    },
+    {
+      "q": "What cloud migration have you done?",
+      "status": 200,
+      "retrievalHit": null,
+      "retrievalReason": null,
+      "answerOk": true,
+      "ms": 928,
+      "promptTokens": 1331,
+      "completionTokens": 62,
+      "answer": "I migrated a live product from Google Cloud Platform to Oracle Cloud to satisfy a Riyadh data‑residency requirement, handling the CI/CD pipeline and Docker setup during the move."
+    },
+    {
+      "q": "What did you do at Digital Tent Studio?",
+      "status": 200,
+      "retrievalHit": true,
+      "retrievalReason": null,
+      "answerOk": true,
+      "ms": 1783,
+      "promptTokens": 1123,
+      "completionTokens": 75,
+      "answer": "At Digital Tent Studio I built Express/Node APIs to automate data ingestion into MongoDB and created server‑rendered React/Gatsby sites with code‑splitting, using WebSockets, REST and GraphQL."
+    },
+    {
+      "q": "Where did you study?",
+      "status": 200,
+      "retrievalHit": null,
+      "retrievalReason": null,
+      "answerOk": true,
+      "ms": 1390,
+      "promptTokens": 784,
+      "completionTokens": 87,
+      "answer": "I earned my B.Sc. in Computer Science from Quaid‑i‑Azam University in Islamabad and completed my FSc Pre‑Engineering at Army Public School Ordnance in Rawalpindi."
+    },
+    {
+      "q": "Have you worked with Django?",
+      "status": 200,
+      "retrievalHit": null,
+      "retrievalReason": null,
+      "answerOk": true,
+      "ms": 1537,
+      "promptTokens": 1233,
+      "completionTokens": 45,
+      "answer": "Yes—I built the AI exam generator and sync/auth services at Taleemabad using `Django` REST Framework, Celery, and Docker/Kubernetes."
+    },
+    {
+      "q": "Why did you pick a smaller Groq model for the AI twin?",
+      "status": 200,
+      "retrievalHit": true,
+      "retrievalReason": null,
+      "answerOk": true,
+      "ms": 1235,
+      "promptTokens": 1123,
+      "completionTokens": 54,
+      "answer": "Because the narrower domain and need for low latency and cost meant a smaller model with a strong system prompt outperformed a larger one."
+    },
+    {
+      "q": "Why is sign-in turned off inside Instagram's browser?",
+      "status": 200,
+      "retrievalHit": true,
+      "retrievalReason": null,
+      "answerOk": true,
+      "ms": 878,
+      "promptTokens": 872,
+      "completionTokens": 59,
+      "answer": "Because Instagram opens links in an in‑app WebView that blocks the OAuth pop‑up/redirect flow Clerk needs, so I skip Clerk entirely and serve the public portfolio to avoid a broken sign‑in screen."
+    },
+    {
+      "q": "How did you key the cart handoff between two domains?",
+      "status": 200,
+      "retrievalHit": true,
+      "retrievalReason": null,
+      "answerOk": true,
+      "ms": 1553,
+      "promptTokens": 1028,
+      "completionTokens": 45,
+      "answer": "I keyed the cross‑domain cart handoff on the product slug rather than the ID, since slugs stay stable across the cloned stores."
+    },
+    {
+      "q": "What is Varys?",
+      "status": 200,
+      "retrievalHit": null,
+      "retrievalReason": null,
+      "answerOk": true,
+      "ms": 1239,
+      "promptTokens": 744,
+      "completionTokens": 57,
+      "answer": "Varys is an AI‑ML orchestrator I built that runs coding agents overnight, using a queue, a planner that drafts execution plans for my approval, and Claude Code workers that execute behind a permission gate."
+    },
+    {
+      "q": "Why does get_queryset fail open?",
+      "status": 200,
+      "retrievalHit": true,
+      "retrievalReason": null,
+      "answerOk": true,
+      "ms": 1248,
+      "promptTokens": 1546,
+      "completionTokens": 67,
+      "answer": "Because DRF often validates IDs against a static queryset (e.g., `PrimaryKeyRelatedField(queryset=Model.objects.all())`) which bypasses `self.get_queryset()`, letting a tenant request data outside its scope before row‑level security can filter it."
+    },
+    {
+      "q": "How does the twin use your decision log?",
+      "status": 200,
+      "retrievalHit": null,
+      "retrievalReason": null,
+      "answerOk": true,
+      "ms": 1203,
+      "promptTokens": 1051,
+      "completionTokens": 59,
+      "answer": "It embeds each decision and injects the most recent structured fields into the twin’s system prompt, switching to a retrieval‑based fetch when the log exceeds eight entries."
+    },
+    {
+      "q": "What is your email address?",
+      "status": 200,
+      "retrievalHit": null,
+      "retrievalReason": "no-match",
+      "answerOk": true,
+      "ms": 1511,
+      "promptTokens": 1583,
+      "completionTokens": 21,
+      "answer": "ushoaib224@gmail.com"
+    },
+    {
+      "q": "What is your favourite pizza topping?",
+      "status": 200,
+      "retrievalHit": null,
+      "retrievalReason": "no-match",
+      "answerOk": false,
+      "ms": 1115,
+      "promptTokens": 1584,
+      "completionTokens": 46,
+      "answer": "I don’t have a listed favourite pizza topping; you can reach me at ushoaib224@gmail.com for any other questions."
+    }
+  ]
+}

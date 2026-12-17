@@ -86,8 +86,14 @@ export default async function HeroSection() {
               <span className="text-brand">{profile.lastName}</span>
             </h1>
 
+            {profile.headlineStaticText && (
+              <p className="editorial-fade editorial-fade-3 mt-6 max-w-[30ch] font-serif text-2xl md:text-3xl leading-snug text-foreground text-balance">
+                {profile.headlineStaticText}
+              </p>
+            )}
+
             {profile.shortBio && (
-              <p className="editorial-fade editorial-fade-3 mt-6 max-w-[56ch] font-serif text-lg md:text-xl leading-relaxed text-muted-foreground">
+              <p className="editorial-fade editorial-fade-3 mt-5 max-w-[56ch] font-serif text-lg md:text-xl leading-relaxed text-muted-foreground">
                 {profile.shortBio}
               </p>
             )}

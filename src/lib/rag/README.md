@@ -132,8 +132,8 @@ index rather than scoring against incompatible vectors.
 
 | Constant | Where | Meaning |
 | --- | --- | --- |
-| `RETRIEVE_K` | `api/chat/route.ts` | Chunks injected per question (6). |
-| `MAX_CHUNKS_PER_DOC` | `api/chat/route.ts` | Caps how much one document can dominate (2). |
+| `RETRIEVE_K` | `retrieve.ts` | Chunks injected per question (6). Shared with `pnpm rag:eval`. |
+| `MAX_CHUNKS_PER_DOC` | `retrieve.ts` | Caps how much one document can dominate (2). |
 | `MIN_SCORE` | `retrieve.ts` | Relevance floor (0.30). Below it, a chunk is noise — injecting it invites the model to answer a question the corpus doesn't cover. |
 | `EMBEDDING_DIMENSIONS` | `embed.ts` | 512. Changing it requires a rebuild. |
 

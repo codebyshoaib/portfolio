@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { longFormBody } from "./portableText";
 
 export default defineType({
   name: "project",
@@ -33,7 +34,7 @@ export default defineType({
       title: "Impact metric",
       type: "string",
       description:
-        'Short impact metric for the v2 terminal `ls projects` view, e.g. "38% latency cut" or "4M MAU". Max 60 chars.',
+        'Short impact line shown on the case-study card, e.g. "5,000+ teachers". Max 60 chars.',
       validation: (Rule) => Rule.max(60),
     }),
     defineField({
@@ -51,7 +52,6 @@ export default defineType({
           description: "Describe the image for accessibility",
         },
       ],
-      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: "technologies",
@@ -98,8 +98,17 @@ export default defineType({
       name: "featured",
       title: "Featured Project",
       type: "boolean",
-      description: "Show this project prominently on the homepage",
+      description:
+        "Featured projects are the case studies: shown on the homepage and given a /work/<slug> page. Give them a body.",
       initialValue: false,
+    }),
+    defineField({
+      name: "body",
+      title: "Case study",
+      type: "array",
+      description:
+        "The write-up for /work/<slug>: problem, what I built, the numbers, what I'd change.",
+      of: longFormBody,
     }),
     defineField({
       name: "order",

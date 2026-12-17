@@ -1,23 +1,21 @@
 /**
  * Seeding the AI twin's chat from anywhere on the site.
  *
- * The chat lives in the right sidebar (AppSidebar → ChatWrapper → Chat) and
- * keeps `messages`/`input` in local component state. A page that wants to hand
- * it a question shares the SidebarProvider but no state.
+ * The chat lives on the twin's case-study page (TWIN_PATH) and keeps
+ * `messages`/`input` in local component state; the dashboard still mounts it in
+ * a sidebar. A page that wants to hand it a question shares no state with it.
  *
- * The protocol is deliberately BOTH push and pull, because whether `Chat` is
- * mounted at dispatch time depends on the viewport:
- *   - desktop (≥768px): the sidebar is a plain collapsible div, so `Chat` is
- *     mounted-but-hidden and already subscribed → the event lands.
- *   - mobile (<768px): the sidebar is a Radix `SheetContent` with no
- *     `forceMount` (ui/sidebar.tsx), so `Chat` does not exist until after the
- *     sheet opens. An event dispatched in the click handler's tick is fired
- *     into the void, and the sidebar opens with an empty input.
- * So `dispatchAskTwin` also parks the prompt in module scope and `Chat`'s mount
- * effect drains it with `takePendingPrompt()`. No timers, and no assumption
- * about Radix mount or effect ordering.
+ * The protocol is deliberately BOTH push and pull, because `Chat` may or may
+ * not be mounted at dispatch time: on the twin page it is (the event lands);
+ * from a decision page the caller navigates there first, so `Chat` mounts
+ * after the dispatch. `dispatchAskTwin` therefore also parks the prompt in
+ * module scope — client-side navigation keeps the module alive — and `Chat`'s
+ * mount effect drains it with `takePendingPrompt()`. No timers.
  */
 export const ASK_TWIN_EVENT = "ask-twin:seed";
+
+/** The twin lives on its own case-study page, not in a site-wide sidebar. */
+export const TWIN_PATH = "/work/ai-twin";
 
 export interface AskTwinDetail {
   readonly prompt: string;
