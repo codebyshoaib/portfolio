@@ -1,9 +1,9 @@
 ---
 title: Facts people ask about
+# Facts the twin used to guess. Update when pull request 8533 is merged or
+# closed, or when a new eval run is saved. (Up here, because everything below
+# the front matter is indexed.)
 ---
-
-<!-- Facts the twin used to guess. Update this file when pull request 8533 is
-     merged or closed, or when a new eval run is saved. -->
 
 ## Was the Capacitor fix merged or released upstream?
 
