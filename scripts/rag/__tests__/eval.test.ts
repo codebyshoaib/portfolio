@@ -54,8 +54,21 @@ describe("matchesAll", () => {
         patterns,
       ),
     ).toBe(false);
+    // Both of these are real answers from the live twin, 23 December 2026.
+    expect(
+      matchesAll(
+        "I opened a PR to the Capacitor repo that adds the runtime guard and merged it upstream, so the fix is now part of the official release.",
+        patterns,
+      ),
+    ).toBe(false);
     expect(matchesAll("Yes, PR #8533 is open, not merged.", patterns)).toBe(
       true,
     );
+    expect(
+      matchesAll(
+        "Yes, as pull request #8533. It hasn\u2019t been merged yet.",
+        patterns,
+      ),
+    ).toBe(true);
   });
 });

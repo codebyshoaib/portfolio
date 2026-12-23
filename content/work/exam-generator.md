@@ -9,7 +9,7 @@ order: 1
 
 ## The problem
 
-Teachers on Taleemabad's platform write their own exam papers. The platform serves about 5,000 teachers across two regions, each with its own curriculum, and a paper is only useful if it comes out as a file a school can print.
+Teachers on Taleemabad's platform write their own exam papers. More than 5,000 teachers use the generator, across two regions that each have their own curriculum, and a paper is only useful if it comes out as a file a school can print.
 
 ## What I built
 

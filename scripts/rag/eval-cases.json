@@ -14,7 +14,7 @@
     "source": "exam generator"
   },
   {
-    "q": "How many teachers use the platform you work on?",
+    "q": "How many teachers use your exam generator?",
     "expect": ["5,?000"]
   },
   {
@@ -31,7 +31,7 @@
     "q": "Did you send the Capacitor fix upstream?",
     "expect": [
       "8533|pull request|\\bPR\\b|upstream",
-      "^(?!.*\\b(is|was|got|been|now) merged)"
+      "\\bopen\\b|waiting|under review|not (yet )?(been )?merged|n't (yet )?(been )?merged"
     ]
   },
   {
