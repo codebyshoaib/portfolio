@@ -170,6 +170,11 @@ describe("chunkProfile", () => {
         },
       ],
     });
+    const [edu] = chunkProfile({
+      education: [{ degree: "BS", institution: "QAU", endDate: "2025-06-03" }],
+    });
+    // Only the session years are on the degree; a day or month is invented.
+    expect(edu.text).toContain("QAU (2025).");
     const history = chunks.find((c) => c.id === "experience:history");
     expect(history?.text).toContain(
       "Lead at B (current, since 2026-01); Dev at A (2024-01-2025-12)",

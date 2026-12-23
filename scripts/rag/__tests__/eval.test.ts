@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { matchesAll, parseSse } from "../eval";
+import cases from "../eval-cases.json";
 
 describe("parseSse", () => {
   it("joins streamed deltas and keeps Groq's usage block", () => {
@@ -44,5 +45,17 @@ describe("matchesAll", () => {
   it("treats curly apostrophes and non-breaking hyphens as plain", () => {
     expect(matchesAll("I don\u2019t know", ["don't"])).toBe(true);
     expect(matchesAll("full\u2011stack", ["full-stack"])).toBe(true);
+    // An open pull request must not be scored as correct when called merged.
+    const upstream = cases.find((c) => c.q.includes("Capacitor fix upstream"));
+    const patterns = upstream?.expect ?? [];
+    expect(
+      matchesAll(
+        "Yes, I opened a PR and it\u2019s now merged upstream.",
+        patterns,
+      ),
+    ).toBe(false);
+    expect(matchesAll("Yes, PR #8533 is open, not merged.", patterns)).toBe(
+      true,
+    );
   });
 });

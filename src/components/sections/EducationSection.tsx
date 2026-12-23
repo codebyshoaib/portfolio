@@ -27,12 +27,8 @@ export async function EducationSection() {
     return null;
   }
 
-  const formatDate = (date: string) => {
-    return new Date(date).toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-    });
-  };
+  // Years only: the degree certificate gives a session (2021-2025), not months.
+  const formatDate = (date: string) => date.slice(0, 4);
 
   return (
     <Section id="education">

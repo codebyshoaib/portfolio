@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# shoaib-fullstack-dev.vercel.app
 
-## Getting Started
+My website: case studies, a log of technical decisions, and a chatbot that answers questions about my work.
 
-First, run the development server:
+Live at https://shoaib-fullstack-dev.vercel.app
+
+## The chatbot
+
+The first version put my whole portfolio into the prompt on every message. That was 4,397 tokens, and the second question always hit the rate limit. Now it finds the few passages that fit the question and sends only those.
+
+1. Case studies, decisions, notes and my profile are split into chunks. Each chunk starts with the title of the document it came from.
+2. Chunks and questions are embedded with Jina (`jina-embeddings-v3`).
+3. The best 6 chunks, at most 2 from one document, go into the prompt. The model runs on Groq.
+4. If nothing is relevant enough, or retrieval fails, it uses a short fixed prompt instead of showing an error.
+
+The code is in [`src/lib/rag`](src/lib/rag). The vectors are in a JSON file, because about 100 chunks don't need a database.
+
+## Testing it
+
+`pnpm rag:eval` asks the chatbot 20 questions and checks each answer. For 10 of them it also checks that the right document was found.
+
+The last saved run, from 17 December 2026, got 19 of 20 answers right and found the right document 10 times out of 10. The questions are in [`eval-cases.json`](scripts/rag/eval-cases.json) and every answer is in [`eval-results.json`](scripts/rag/eval-results.json).
+
+`pnpm test` runs the unit tests.
+
+## Run it
+
+You need Node, pnpm, and accounts with Sanity, Groq, Jina and Cloudflare Turnstile (free tiers are enough).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Put these in `.env.local` first:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+NEXT_PUBLIC_SANITY_PROJECT_ID=
+NEXT_PUBLIC_SANITY_DATASET=
+GROQ_API_KEY=
+JINA_API_KEY=
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET_KEY=
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The pages read their content from Sanity, so with an empty Sanity project most of the home page is blank.
 
-## Learn More
+## Built with
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js, TypeScript, Sanity and Tailwind CSS. Hosted on Vercel.

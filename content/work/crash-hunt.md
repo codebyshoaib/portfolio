@@ -1,7 +1,7 @@
 ---
 title: "Crash hunt: 1,900 out-of-memory crashes in a week"
 slug: "crash-hunt"
-summary: "Low-end Android phones kept dying on a 266 MB allocation. The cause was 40 lines of Java nobody had read; the fix went upstream."
+summary: "Low-end Android phones kept dying on a 266 MB allocation. The cause was 40 lines of Java nobody had read. I sent Capacitor a fix."
 metrics: "1,900 crashes in 7 days"
 category: "mobile-app"
 githubUrl: "https://github.com/ionic-team/capacitor/pull/8533"

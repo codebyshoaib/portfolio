@@ -299,7 +299,7 @@ export async function POST(req: Request) {
           systemPrompt += `- ${edu.degree}`;
           if (edu.field) systemPrompt += ` in ${edu.field}`;
           systemPrompt += `, ${edu.institution}`;
-          if (edu.endDate) systemPrompt += ` (${edu.endDate})`;
+          if (edu.endDate) systemPrompt += ` (${edu.endDate.slice(0, 4)})`;
           systemPrompt += `\n`;
         });
       }

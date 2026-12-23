@@ -6,7 +6,7 @@
   },
   {
     "q": "What is your current job title?",
-    "expect": ["full[- ]stack engineer"]
+    "expect": ["forward[- ]deployed"]
   },
   {
     "q": "What did you build at Taleemabad?",
@@ -29,7 +29,10 @@
   },
   {
     "q": "Did you send the Capacitor fix upstream?",
-    "expect": ["8533|pull request|\\bPR\\b|upstream"]
+    "expect": [
+      "8533|pull request|\\bPR\\b|upstream",
+      "^(?!.*\\b(is|was|got|been|now) merged)"
+    ]
   },
   {
     "q": "Where did you work before Taleemabad?",

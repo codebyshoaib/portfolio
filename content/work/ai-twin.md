@@ -2,7 +2,7 @@
 title: "AI twin: retrieval over my own career"
 slug: "ai-twin"
 summary: "A chat that answers questions about my work from my CV, case studies and decision log, with a 20-question eval that keeps it honest."
-metrics: "20/20 eval answers correct"
+metrics: "19/20 eval answers correct"
 category: "ai-ml"
 githubUrl: "https://github.com/codebyshoaib/portfolio/tree/main/src/lib/rag"
 order: 3
@@ -52,7 +52,7 @@ The fifth failure was the eval's own: the model writes non-breaking spaces, so "
 
 After the fixes, on December 17, 2026:
 
-- **Correct answers:** 20 of 20
+- **Correct answers:** 19 of 20 in the saved run. The miss was the pizza question again: the twin did say it had no answer, but the matcher tripped on the curly apostrophe.
 - **Retrieval found the right document:** 10 of 10
 - **Median response time:** 1.3 s
 - **Average prompt size:** 1,144 tokens, a quarter of the original 4,397

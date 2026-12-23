@@ -309,7 +309,7 @@ export function chunkProfile(sources: ProfileSources): Chunk[] {
       section: "education",
       text: [
         `Education: ${degree}, ${clean(edu.institution)}${
-          clean(edu.endDate) ? ` (${clean(edu.endDate)})` : ""
+          clean(edu.endDate) ? ` (${clean(edu.endDate).slice(0, 4)})` : ""
         }.`,
         clean(edu.description),
       ]

@@ -30,7 +30,7 @@ const inter = Inter({
 });
 
 const DESCRIPTION =
-  "Full-stack engineer who ships AI to production: multi-tenant, offline-first ed-tech used by 5,000+ teachers. Python/Django, React, TypeScript. Islamabad, open to remote.";
+  "Forward deployed engineer in Islamabad. I build AI tools for teachers and make them work on cheap phones and slow internet. Open to remote work.";
 
 export const metadata: Metadata = {
   // Every relative URL in metadata — above all the file-based opengraph-image
@@ -41,11 +41,11 @@ export const metadata: Metadata = {
   // src/app/layout.tsx, and /dashboard and (sanity) each have their own.
   // Anything added outside this group needs its own metadataBase.
   metadataBase: new URL(SITE_URL),
-  title: "Shoaib Ud Din — Full-Stack & AI Engineer · Islamabad · Remote",
+  title: "Shoaib Ud Din — Forward Deployed Engineer (AI) · Islamabad · Remote",
   description: DESCRIPTION,
   keywords: [
     "Shoaib Ud Din",
-    "Full-Stack Engineer",
+    "Forward Deployed Engineer",
     "AI Engineer",
     "Django",
     "Next.js",
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
   creator: "Shoaib Ud Din",
   publisher: "Shoaib Ud Din",
   openGraph: {
-    title: "Shoaib Ud Din — Full-Stack & AI Engineer",
+    title: "Shoaib Ud Din — Forward Deployed Engineer (AI)",
     description: DESCRIPTION,
     url: SITE_URL,
   },
