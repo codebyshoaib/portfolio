@@ -1,0 +1,40 @@
+# Scores the AI twin on the live site every week and on changes to its code.
+# Catches a retired model or a renamed field before a visitor does.
+# Needs repo secrets: JINA_API_KEY, NEXT_PUBLIC_SANITY_PROJECT_ID, NEXT_PUBLIC_SANITY_DATASET.
+name: twin-eval
+
+on:
+  schedule:
+    - cron: "0 4 * * 1" # Mondays 09:00 PKT
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/app/api/chat/**"
+      - "src/lib/rag/**"
+      - "scripts/rag/**"
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm rag:eval
+        env:
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+          NEXT_PUBLIC_SANITY_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_SANITY_PROJECT_ID }}
+          NEXT_PUBLIC_SANITY_DATASET: ${{ secrets.NEXT_PUBLIC_SANITY_DATASET }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: twin-eval-results
+          path: scripts/rag/eval-results.json
