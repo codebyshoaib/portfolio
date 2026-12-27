@@ -277,30 +277,6 @@
   opacity: 0;
 }
 
-/* One quiet editorial entrance — a single fade-up, staggered. */
-@media (prefers-reduced-motion: no-preference) {
-  .editorial-fade {
-    opacity: 0;
-    transform: translateY(8px);
-    animation: editorial-up 0.6s ease forwards;
-  }
-  .editorial-fade-2 {
-    animation-delay: 0.08s;
-  }
-  .editorial-fade-3 {
-    animation-delay: 0.16s;
-  }
-  .editorial-fade-4 {
-    animation-delay: 0.24s;
-  }
-  @keyframes editorial-up {
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-}
-
 /*
  * Reduced-motion baseline.
  * Neutralizes CSS keyframe loops, transitions, and smooth scrolling for users

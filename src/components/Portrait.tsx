@@ -9,14 +9,23 @@ import Image from "next/image";
  * overlay), so this stays a server component. Both layers transition, so the
  * reduced-motion baseline in globals.css neutralizes them for free.
  */
-export function Portrait({ src, alt }: { src: string; alt: string }) {
+export function Portrait({
+  src,
+  alt,
+  sizes,
+}: {
+  src: string;
+  alt: string;
+  /** Rendered width per screen, so a phone never downloads the desktop photo. */
+  sizes: string;
+}) {
   return (
     <figure className="portrait-duotone relative aspect-square w-full overflow-hidden rounded-[10px] border border-border">
       <Image
         src={src}
         alt={alt}
         fill
-        sizes="(max-width: 1024px) 280px, 320px"
+        sizes={sizes}
         className="object-cover"
         priority
       />

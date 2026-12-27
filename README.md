@@ -43,7 +43,7 @@ NEXT_PUBLIC_TURNSTILE_SITE_KEY=
 TURNSTILE_SECRET_KEY=
 ```
 
-The pages read their content from Sanity, so with an empty Sanity project most of the home page is blank.
+The pages read their content from Sanity, so with an empty Sanity project the home page is blank. The project texts and figures on the home page are in [`home-content.ts`](src/lib/home-content.ts).
 
 ## Built with
 

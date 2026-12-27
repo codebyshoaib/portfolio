@@ -18,8 +18,19 @@ const sourceSerif = Source_Serif_4({
   variable: "--font-serif",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
   display: "swap",
+});
+
+// Italics appear only in /decisions, /notes and /work. Declared on its own so the
+// file is fetched when a page draws italic text, not preloaded on every page
+// (50 KB). It shares the family name above, so CSS needs no second font stack.
+const sourceSerifItalic = Source_Serif_4({
+  variable: "--font-serif-italic",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: "italic",
+  display: "swap",
+  preload: false,
 });
 
 const inter = Inter({
@@ -100,7 +111,9 @@ export default async function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${sourceSerif.variable} ${inter.variable} antialiased`}>
+      <body
+        className={`${sourceSerif.variable} ${sourceSerifItalic.variable} ${inter.variable} antialiased`}
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

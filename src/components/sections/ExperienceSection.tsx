@@ -160,7 +160,7 @@ export async function ExperienceSection() {
                     {until && <> &ndash; {until}</>}
                   </span>
                   {length && (
-                    <span className="whitespace-nowrap text-muted-foreground/70">
+                    <span className="whitespace-nowrap text-muted-foreground">
                       {length}
                     </span>
                   )}
@@ -189,7 +189,7 @@ export async function ExperienceSection() {
                       </ul>
                     )}
                     {stack.length > 0 && (
-                      <p className="mt-3 flex flex-wrap gap-x-2.5 gap-y-1 text-[13px] text-muted-foreground/70">
+                      <p className="mt-3 flex flex-wrap gap-x-2.5 gap-y-1 text-[13px] text-muted-foreground">
                         {stack.map((name) => (
                           <span key={name}>{name}</span>
                         ))}

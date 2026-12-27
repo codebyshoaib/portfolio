@@ -15,7 +15,11 @@ const buttonStyles = `relative w-14 h-14 rounded-full
 
 // One button that flips light/dark. The old system/light/dark dropdown pulled a
 // Radix menu into every page for a choice the OS default already makes.
-export function ModeToggle() {
+export function ModeToggle({
+  className = buttonStyles,
+}: {
+  className?: string;
+}) {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -28,7 +32,7 @@ export function ModeToggle() {
   return (
     <button
       type="button"
-      className={buttonStyles}
+      className={className}
       aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
       disabled={!mounted}
       onClick={() => setTheme(dark ? "light" : "dark")}
