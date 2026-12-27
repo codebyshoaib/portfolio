@@ -941,6 +941,23 @@ export type AllSanitySchemaTypes =
   | SanityImageAsset
   | Geopoint;
 export declare const internalGroqTypeReferenceTo: unique symbol;
+// Source: ./src/app/(portfolio)/about/page.tsx
+// Variable: ABOUT_QUERY
+// Query: {  "profile": *[_id == "singleton-profile"][0]{ shortBio, calLink },  "cvUrl": *[_type == "resume"] | order(isActive desc, uploadDate desc)[0].resumeFile.asset->url}
+export type ABOUT_QUERYResult = {
+  profile:
+    | {
+        shortBio: null;
+        calLink: null;
+      }
+    | {
+        shortBio: string | null;
+        calLink: string | null;
+      }
+    | null;
+  cvUrl: string | null;
+};
+
 // Source: ./src/app/(portfolio)/decisions/[slug]/opengraph-image.tsx
 // Variable: OG_QUERY
 // Query: *[_type == "decision" && slug.current == $slug && published == true][0] {    title,    date,    status,    "adrNumber": count(*[_type == "decision" && published == true && (date < ^.date || (date == ^.date && _id <= ^._id))])  }
@@ -1171,6 +1188,24 @@ export type NOTES_QUERYResult = Array<{
   tags: Array<string> | null;
 }>;
 
+// Source: ./src/app/(portfolio)/opengraph-image.tsx
+// Variable: PORTRAIT_QUERY
+// Query: coalesce(*[_id == "singleton-profile"][0].profileImages[0], *[_id == "singleton-profile"][0].profileImage)
+export type PORTRAIT_QUERYResult = {
+  asset?: {
+    _ref: string;
+    _type: "reference";
+    _weak?: boolean;
+    [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+  };
+  media?: unknown;
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt?: string;
+  _type: "image";
+  _key: string;
+} | null;
+
 // Source: ./src/app/(portfolio)/work/[slug]/page.tsx
 // Variable: CASE_STUDY_QUERY
 // Query: *[_type == "project" && featured == true && slug.current == $slug][0]{    title,    "slug": slug.current,    tagline,    metrics,    liveUrl,    githubUrl,    body  }
@@ -1265,6 +1300,71 @@ export type SITEMAP_QUERYResult = {
   }>;
 };
 
+// Source: ./src/components/home/HomePage.tsx
+// Variable: HOME_QUERY
+// Query: {  "profile": *[_id == "singleton-profile"][0]{    firstName,    lastName,    headlineStaticText,    email,    socialLinks,    calLink,    "portrait": coalesce(profileImages[0], profileImage)  },  "cvUrl": *[_type == "resume"] | order(isActive desc, uploadDate desc)[0].resumeFile.asset->url,  "jobs": *[_type == "experience"] | order(startDate desc){    company,    position,    startDate,    endDate,    current  }}
+export type HOME_QUERYResult = {
+  profile:
+    | {
+        firstName: null;
+        lastName: null;
+        headlineStaticText: null;
+        email: null;
+        socialLinks: null;
+        calLink: null;
+        portrait: null;
+      }
+    | {
+        firstName: null;
+        lastName: null;
+        headlineStaticText: null;
+        email: string | null;
+        socialLinks: null;
+        calLink: null;
+        portrait: null;
+      }
+    | {
+        firstName: string | null;
+        lastName: string | null;
+        headlineStaticText: string | null;
+        email: string | null;
+        socialLinks: {
+          github?: string;
+          linkedin?: string;
+          twitter?: string;
+          website?: string;
+          medium?: string;
+          devto?: string;
+          youtube?: string;
+          stackoverflow?: string;
+        } | null;
+        calLink: string | null;
+        portrait: {
+          asset?: {
+            _ref: string;
+            _type: "reference";
+            _weak?: boolean;
+            [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+          };
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          _type: "image";
+          _key: string;
+        } | null;
+      }
+    | null;
+  cvUrl: string | null;
+  jobs: Array<{
+    company: string | null;
+    position: string | null;
+    startDate: string | null;
+    endDate: string | null;
+    current: boolean | null;
+  }>;
+};
+
 // Source: ./src/components/sections/ContactSection.tsx
 // Variable: PROFILE_QUERY
 // Query: *[_id == "singleton-profile"][0]{  email,  phone,  location,  socialLinks,  calLink}
@@ -1307,26 +1407,6 @@ export type PROFILE_QUERYResult =
       calLink: string | null;
     }
   | null;
-
-// Source: ./src/components/sections/DecisionsSection.tsx
-// Variable: DECISIONS_HOME_QUERY
-// Query: *[_type == "decision" && published == true] | order(date desc)[0...3]{    "slug": slug.current,    title,    summary,    status,    impact,    domain,    tags  }
-export type DECISIONS_HOME_QUERYResult = Array<{
-  slug: string | null;
-  title: string | null;
-  summary: string | null;
-  status: "accepted" | "deprecated" | "proposed" | "superseded" | null;
-  impact: "L" | "M" | "S" | null;
-  domain: string | null;
-  tags: Array<string> | null;
-}>;
-// Variable: NOTES_HOME_QUERY
-// Query: *[_type == "note" && published == true] | order(date desc)[0...3]{    "slug": slug.current,    title,    date  }
-export type NOTES_HOME_QUERYResult = Array<{
-  slug: string | null;
-  title: string | null;
-  date: string | null;
-}>;
 
 // Source: ./src/components/sections/EducationSection.tsx
 // Variable: EDUCATION_QUERY
@@ -1427,173 +1507,6 @@ export type EXPERIENCE_QUERYResult = Array<{
   companyWebsite: string | null;
 }>;
 
-// Source: ./src/components/sections/HeroSection.tsx
-// Variable: HERO_QUERY
-// Query: *[_id== "singleton-profile"][0] {  firstName,  lastName,  headline,  headlineStaticText,  headlineAnimatedWords,  headlineAnimationDuration,  shortBio,  fullBio,  email,  phone,  location,  availability,  socialLinks,  calLink,  yearsOfExperience,  profileImage,  profileImages,}
-export type HERO_QUERYResult =
-  | {
-      firstName: null;
-      lastName: null;
-      headline: null;
-      headlineStaticText: null;
-      headlineAnimatedWords: null;
-      headlineAnimationDuration: null;
-      shortBio: null;
-      fullBio: null;
-      email: null;
-      phone: null;
-      location: null;
-      availability: null;
-      socialLinks: null;
-      calLink: null;
-      yearsOfExperience: null;
-      profileImage: null;
-      profileImages: null;
-    }
-  | {
-      firstName: null;
-      lastName: null;
-      headline: null;
-      headlineStaticText: null;
-      headlineAnimatedWords: null;
-      headlineAnimationDuration: null;
-      shortBio: null;
-      fullBio: null;
-      email: null;
-      phone: null;
-      location: null;
-      availability: null;
-      socialLinks: null;
-      calLink: null;
-      yearsOfExperience: number | null;
-      profileImage: null;
-      profileImages: null;
-    }
-  | {
-      firstName: null;
-      lastName: null;
-      headline: null;
-      headlineStaticText: null;
-      headlineAnimatedWords: null;
-      headlineAnimationDuration: null;
-      shortBio: null;
-      fullBio: null;
-      email: null;
-      phone: null;
-      location: string | null;
-      availability: null;
-      socialLinks: null;
-      calLink: null;
-      yearsOfExperience: null;
-      profileImage: null;
-      profileImages: null;
-    }
-  | {
-      firstName: null;
-      lastName: null;
-      headline: null;
-      headlineStaticText: null;
-      headlineAnimatedWords: null;
-      headlineAnimationDuration: null;
-      shortBio: null;
-      fullBio: null;
-      email: string | null;
-      phone: null;
-      location: null;
-      availability: null;
-      socialLinks: null;
-      calLink: null;
-      yearsOfExperience: null;
-      profileImage: null;
-      profileImages: null;
-    }
-  | {
-      firstName: string | null;
-      lastName: string | null;
-      headline: string | null;
-      headlineStaticText: string | null;
-      headlineAnimatedWords: Array<string> | null;
-      headlineAnimationDuration: number | null;
-      shortBio: string | null;
-      fullBio: Array<{
-        children?: Array<{
-          marks?: Array<string>;
-          text?: string;
-          _type: "span";
-          _key: string;
-        }>;
-        style?:
-          | "blockquote"
-          | "h1"
-          | "h2"
-          | "h3"
-          | "h4"
-          | "h5"
-          | "h6"
-          | "normal";
-        listItem?: "bullet" | "number";
-        markDefs?: Array<{
-          href?: string;
-          _type: "link";
-          _key: string;
-        }>;
-        level?: number;
-        _type: "block";
-        _key: string;
-      }> | null;
-      email: string | null;
-      phone: string | null;
-      location: string | null;
-      availability: "available" | "open" | "unavailable" | null;
-      socialLinks: {
-        github?: string;
-        linkedin?: string;
-        twitter?: string;
-        website?: string;
-        medium?: string;
-        devto?: string;
-        youtube?: string;
-        stackoverflow?: string;
-      } | null;
-      calLink: string | null;
-      yearsOfExperience: number | null;
-      profileImage: null;
-      profileImages: Array<{
-        asset?: {
-          _ref: string;
-          _type: "reference";
-          _weak?: boolean;
-          [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-        };
-        media?: unknown;
-        hotspot?: SanityImageHotspot;
-        crop?: SanityImageCrop;
-        alt?: string;
-        _type: "image";
-        _key: string;
-      }> | null;
-    }
-  | null;
-// Variable: LATEST_RESUME_QUERY
-// Query: *[_type == "resume"] | order(isActive desc, uploadDate desc)[0] {  _id,  title,  resumeFile,  version,  isActive,  uploadDate}
-export type LATEST_RESUME_QUERYResult = {
-  _id: string;
-  title: string | null;
-  resumeFile: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.fileAsset";
-    };
-    media?: unknown;
-    _type: "file";
-  } | null;
-  version: string | null;
-  isActive: boolean | null;
-  uploadDate: string | null;
-} | null;
-
 // Source: ./src/components/sections/NowSection.tsx
 // Variable: NOW_QUERY
 // Query: *[_type == "now"] | order(month desc)[0]{  month,  items,  reading}
@@ -1603,33 +1516,11 @@ export type NOW_QUERYResult = {
   reading: string | null;
 } | null;
 
-// Source: ./src/components/sections/ProjectsSection.tsx
-// Variable: CASE_STUDIES_QUERY
-// Query: *[_type == "project" && featured == true] | order(order asc)[0...4]{  title,  "slug": slug.current,  tagline,  metrics,  category}
-export type CASE_STUDIES_QUERYResult = Array<{
-  title: string | null;
-  slug: string | null;
-  tagline: string | null;
-  metrics: string | null;
-  category:
-    | "ai-ml"
-    | "api-backend"
-    | "browser-extension"
-    | "cli-tool"
-    | "desktop-app"
-    | "devops"
-    | "game"
-    | "mobile-app"
-    | "open-source"
-    | "other"
-    | "web-app"
-    | null;
-}>;
-
 // Query TypeMap
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
+    '{\n  "profile": *[_id == "singleton-profile"][0]{ shortBio, calLink },\n  "cvUrl": *[_type == "resume"] | order(isActive desc, uploadDate desc)[0].resumeFile.asset->url\n}': ABOUT_QUERYResult;
     '\n  *[_type == "decision" && slug.current == $slug && published == true][0] {\n    title,\n    date,\n    status,\n    "adrNumber": count(*[_type == "decision" && published == true && (date < ^.date || (date == ^.date && _id <= ^._id))])\n  }\n': OG_QUERYResult;
     '\n  *[_type == "decision" && slug.current == $slug && published == true][0] {\n    "slug": slug.current,\n    title,\n    date,\n    status,\n    impact,\n    domain,\n    summary,\n    context,\n    optionsConsidered[] {\n      label,\n      summary\n    },\n    decision,\n    tradeoffs,\n    revisitTrigger,\n    takeaways,\n    body,\n    tags,\n    "supersededBy": supersededBy->{\n      "slug": slug.current,\n      title\n    },\n    "relatedProjects": relatedProjects[]->{\n      "slug": slug.current,\n      title,\n      tagline\n    },\n    "adrNumber": count(*[_type == "decision" && published == true && (date < ^.date || (date == ^.date && _id <= ^._id))]),\n    "prev": *[_type == "decision" && published == true && (date < ^.date || (date == ^.date && _id < ^._id))] | order(date desc, _id desc)[0] {\n      "slug": slug.current,\n      title\n    },\n    "next": *[_type == "decision" && published == true && (date > ^.date || (date == ^.date && _id > ^._id))] | order(date asc, _id asc)[0] {\n      "slug": slug.current,\n      title\n    }\n  }\n': DECISION_QUERYResult;
     '\n  *[_type == "decision" && published == true] | order(date desc)[0...50] {\n    "slug": slug.current,\n    title,\n    date,\n    summary,\n    status,\n    impact,\n    domain,\n    tags\n  }\n': FEED_JSON_QUERYResult;
@@ -1640,17 +1531,14 @@ declare module "@sanity/client" {
     '\n  *[_type == "note" && published == true] | order(date desc)[0...50] {\n    "slug": slug.current,\n    title,\n    date,\n    summary,\n    tags\n  }\n': NOTES_FEED_JSON_QUERYResult;
     '\n  *[_type == "note" && published == true] | order(date desc)[0...30] {\n    "slug": slug.current,\n    title,\n    date,\n    summary\n  }\n': NOTES_FEED_QUERYResult;
     '\n  *[_type == "note" && published == true] | order(date desc, _id asc) {\n    "slug": slug.current,\n    title,\n    date,\n    summary,\n    tags\n  }\n': NOTES_QUERYResult;
+    'coalesce(*[_id == "singleton-profile"][0].profileImages[0], *[_id == "singleton-profile"][0].profileImage)': PORTRAIT_QUERYResult;
     '\n  *[_type == "project" && featured == true && slug.current == $slug][0]{\n    title,\n    "slug": slug.current,\n    tagline,\n    metrics,\n    liveUrl,\n    githubUrl,\n    body\n  }\n': CASE_STUDY_QUERYResult;
     '{\n  "caseStudies": *[_type == "project" && featured == true] | order(order asc){\n    title, "slug": slug.current, tagline, metrics\n  },\n  "other": *[_type == "project" && featured != true] | order(order asc){\n    title, "slug": slug.current, tagline, liveUrl, githubUrl\n  }\n}': WORK_QUERYResult;
     '\n  {\n    "decisions": *[_type == "decision" && published == true] | order(date desc) {\n      "slug": slug.current,\n      date,\n      _updatedAt\n    },\n    "notes": *[_type == "note" && published == true] | order(date desc) {\n      "slug": slug.current,\n      date,\n      _updatedAt\n    },\n    "work": *[_type == "project" && featured == true] | order(_updatedAt desc) {\n      "slug": slug.current,\n      "date": null,\n      _updatedAt\n    }\n  }\n': SITEMAP_QUERYResult;
+    '{\n  "profile": *[_id == "singleton-profile"][0]{\n    firstName,\n    lastName,\n    headlineStaticText,\n    email,\n    socialLinks,\n    calLink,\n    "portrait": coalesce(profileImages[0], profileImage)\n  },\n  "cvUrl": *[_type == "resume"] | order(isActive desc, uploadDate desc)[0].resumeFile.asset->url,\n  "jobs": *[_type == "experience"] | order(startDate desc){\n    company,\n    position,\n    startDate,\n    endDate,\n    current\n  }\n}': HOME_QUERYResult;
     '*[_id == "singleton-profile"][0]{\n  email,\n  phone,\n  location,\n  socialLinks,\n  calLink\n}': PROFILE_QUERYResult;
-    '\n  *[_type == "decision" && published == true] | order(date desc)[0...3]{\n    "slug": slug.current,\n    title,\n    summary,\n    status,\n    impact,\n    domain,\n    tags\n  }\n': DECISIONS_HOME_QUERYResult;
-    '\n  *[_type == "note" && published == true] | order(date desc)[0...3]{\n    "slug": slug.current,\n    title,\n    date\n  }\n': NOTES_HOME_QUERYResult;
     '*[_type == "education"] | order(endDate desc, startDate desc){\n  institution,\n  degree,\n  fieldOfStudy,\n  startDate,\n  endDate,\n  current,\n  gpa,\n  description,\n  achievements,\n  logo,\n  website,\n  order\n}': EDUCATION_QUERYResult;
     '*[_type == "experience"] | order(startDate desc){\n  company,\n  position,\n  employmentType,\n  location,\n  startDate,\n  endDate,\n  current,\n  description,\n  responsibilities,\n  achievements,\n  technologies[]->{name, category},\n  companyLogo,\n  companyWebsite\n}': EXPERIENCE_QUERYResult;
-    '*[_id== "singleton-profile"][0] {\n  firstName,\n  lastName,\n  headline,\n  headlineStaticText,\n  headlineAnimatedWords,\n  headlineAnimationDuration,\n  shortBio,\n  fullBio,\n  email,\n  phone,\n  location,\n  availability,\n  socialLinks,\n  calLink,\n  yearsOfExperience,\n  profileImage,\n  profileImages,\n}': HERO_QUERYResult;
-    '*[_type == "resume"] | order(isActive desc, uploadDate desc)[0] {\n  _id,\n  title,\n  resumeFile,\n  version,\n  isActive,\n  uploadDate\n}': LATEST_RESUME_QUERYResult;
     '*[_type == "now"] | order(month desc)[0]{\n  month,\n  items,\n  reading\n}': NOW_QUERYResult;
-    '*[_type == "project" && featured == true] | order(order asc)[0...4]{\n  title,\n  "slug": slug.current,\n  tagline,\n  metrics,\n  category\n}': CASE_STUDIES_QUERYResult;
   }
 }
